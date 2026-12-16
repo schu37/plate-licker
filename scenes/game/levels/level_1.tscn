@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://bm5no227gb6mt"]
 
 [ext_resource type="Script" uid="uid://efaql68e7jg7" path="res://scenes/game/levels/level.gd" id="1_v68yw"]
+[ext_resource type="PackedScene" uid="uid://n22omia568vr" path="res://scenes/meal.tscn" id="2_22yhj"]
 
 [node name="Level1" type="Node2D" unique_id=1636624198]
 script = ExtResource("1_v68yw")
-next_level_path = "res://scenes/game/levels/level_2.tscn"
+next_level_path = "uid://c0115s5kg1mva"
+
+[node name="Meal" parent="." unique_id=444589638 instance=ExtResource("2_22yhj")]
