@@ -11,5 +11,12 @@ var target = 0.0
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	lift = move_toward(lift, target, 1/plate_lift_time * delta)
+	if (lift == 1) and (target == 1):
+		$Tongue.visible = true
+	else:
+		$Tongue.visible = false
+	if $Tongue.visible == false:
+		$Tongue.position = Vector2.ZERO
+
 	position = lerp(plate_rest, plate_raise, lift)
 	scale = lerp(plate_rest_scale, plate_raise_scale, lift)

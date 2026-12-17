@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cavalnetvja8m"]
 
 [ext_resource type="Script" uid="uid://cmhm6l1u0nxeg" path="res://scripts/plate.gd" id="1_u60wi"]
+[ext_resource type="PackedScene" uid="uid://003qpm57etjv" path="res://scenes/tongue.tscn" id="2_2x0a8"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u60wi"]
 bg_color = Color(0.95173603, 0.9655207, 0.993841, 1)
@@ -20,3 +21,5 @@ offset_right = 320.0
 offset_bottom = 320.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_u60wi")
+
+[node name="Tongue" parent="." unique_id=749637942 instance=ExtResource("2_2x0a8")]

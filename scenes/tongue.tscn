@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://003qpm57etjv"]
+
+[ext_resource type="Script" uid="uid://cfe4qtwsji1u3" path="res://scripts/tongue.gd" id="1_mvn7x"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s1dps"]
+bg_color = Color(1, 0.078431375, 0.5764706, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+
+[node name="Tongue" type="Node2D" unique_id=749637942]
+script = ExtResource("1_mvn7x")
+
+[node name="Panel" type="Panel" parent="." unique_id=1289452504]
+offset_left = -100.0
+offset_top = -40.0
+offset_right = 100.0
+offset_bottom = 260.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_s1dps")
