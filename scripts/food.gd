@@ -1,0 +1,18 @@
+extends Node2D
+
+enum Flavor {SWEET, SALTY, SOUR, SPICY}
+var worn_now = 0.0
+var food_start_scale = Vector2(1, 1)
+var food_end_scale = Vector2(0.3, 0.3)
+
+signal food_licked(flavor)
+
+@export var licked_flavor : Flavor
+
+func add_wear(worn_received) -> void:
+	worn_now += worn_received
+	worn_now = min(worn_now, 1)
+	self.scale = lerp(food_start_scale, food_end_scale, worn_now)
+	if worn_now >= 1:
+		food_licked.emit(licked_flavor)
+		self.queue_free()

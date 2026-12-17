@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://003qpm57etjv"]
 
 [ext_resource type="Script" uid="uid://cfe4qtwsji1u3" path="res://scripts/tongue.gd" id="1_mvn7x"]
+[ext_resource type="Resource" uid="uid://c25vm1mybxnc0" path="res://data/numbers.tres" id="2_2m83u"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s1dps"]
 bg_color = Color(1, 0.078431375, 0.5764706, 1)
@@ -9,6 +10,7 @@ corner_radius_top_right = 100
 
 [node name="Tongue" type="Node2D" unique_id=749637942]
 script = ExtResource("1_mvn7x")
+numbers = ExtResource("2_2m83u")
 
 [node name="Panel" type="Panel" parent="." unique_id=1289452504]
 offset_left = -100.0
