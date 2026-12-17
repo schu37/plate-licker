@@ -1,0 +1,15 @@
+extends Node2D
+
+const plate_rest = Vector2(640, 590)
+const plate_raise= Vector2(640, 360	)
+const plate_rest_scale= Vector2(0.70, 0.27)
+const plate_raise_scale = Vector2(1, 1)
+const plate_lift_time = 0.25
+var lift = 0.0
+var target = 0.0
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	lift = move_toward(lift, target, 1/plate_lift_time * delta)
+	position = lerp(plate_rest, plate_raise, lift)
+	scale = lerp(plate_rest_scale, plate_raise_scale, lift)

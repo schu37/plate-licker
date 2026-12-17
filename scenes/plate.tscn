@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cavalnetvja8m"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u60wi"]
+bg_color = Color(0.95173603, 0.9655207, 0.993841, 1)
+corner_radius_top_left = 320
+corner_radius_top_right = 320
+corner_radius_bottom_right = 320
+corner_radius_bottom_left = 320
+corner_detail = 20
+
+[node name="Plate" type="Node2D" unique_id=847547679]
+
+[node name="Dish" type="Panel" parent="." unique_id=491520653]
+offset_left = -320.0
+offset_top = -320.0
+offset_right = 320.0
+offset_bottom = 320.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_u60wi")
