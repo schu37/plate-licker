@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://dsoff4cdafl0o" path="res://scripts/meal.gd" id="1_1y72y"]
 [ext_resource type="PackedScene" uid="uid://cavalnetvja8m" path="res://scenes/plate.tscn" id="1_xi6ay"]
-[ext_resource type="Script" uid="uid://cmhm6l1u0nxeg" path="res://scripts/plate.gd" id="2_g30cd"]
 [ext_resource type="Script" uid="uid://cxgt8sdmv08y3" path="res://scripts/player_input.gd" id="2_h5j1x"]
 
 [node name="Meal" type="Node2D" unique_id=444589638]
@@ -66,7 +65,6 @@ color = Color(0.4392157, 0.5019608, 0.5647059, 1)
 [node name="Plate" parent="." unique_id=847547679 instance=ExtResource("1_xi6ay")]
 position = Vector2(640, 590)
 scale = Vector2(0.7, 0.27)
-script = ExtResource("2_g30cd")
 
 [node name="ParentHand" type="ColorRect" parent="." unique_id=995087323]
 offset_left = -760.0

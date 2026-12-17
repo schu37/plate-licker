@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://cavalnetvja8m"]
 
+[ext_resource type="Script" uid="uid://cmhm6l1u0nxeg" path="res://scripts/plate.gd" id="1_u60wi"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u60wi"]
 bg_color = Color(0.95173603, 0.9655207, 0.993841, 1)
 corner_radius_top_left = 320
@@ -9,6 +11,7 @@ corner_radius_bottom_left = 320
 corner_detail = 20
 
 [node name="Plate" type="Node2D" unique_id=847547679]
+script = ExtResource("1_u60wi")
 
 [node name="Dish" type="Panel" parent="." unique_id=491520653]
 offset_left = -320.0
