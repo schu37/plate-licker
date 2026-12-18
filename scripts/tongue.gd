@@ -21,6 +21,10 @@ func empty_flavor_queue() -> void:
 	flavor_queue.clear()
 	flavor_queue_changed.emit(flavor_queue)
 	
+func drop_oldest_flavor() -> void:
+	flavor_queue.pop_front()
+	flavor_queue_changed.emit(flavor_queue)
+	
 func connect_foods() -> void:
 	for food in $"../Foods".get_children():
 		food.food_licked.connect(_add_flavor)

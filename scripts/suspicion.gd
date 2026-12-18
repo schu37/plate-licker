@@ -7,13 +7,18 @@ const SUSPICION_MAX = 100
 
 var cur_suspicion_val = 0
 var licking: bool
+var suspicion_red_line = 0
 
 signal suspicion_changed(new_suspicion)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
-
+	
+func _well_behavor() -> void:
+	cur_suspicion_val = max((cur_suspicion_val - numbers.bite_suspicion), 
+		suspicion_red_line)
+	suspicion_changed.emit(cur_suspicion_val)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

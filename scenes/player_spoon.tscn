@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://deaex6stwkemf"]
+
+[ext_resource type="Script" uid="uid://nlw4o473ahpj" path="res://scripts/player_spoon.gd" id="1_4trun"]
+[ext_resource type="Resource" uid="uid://c25vm1mybxnc0" path="res://data/numbers.tres" id="2_brom0"]
+
+[node name="PlayerSpoon" type="Node2D" unique_id=1993367166]
+script = ExtResource("1_4trun")
+numbers = ExtResource("2_brom0")
+
+[node name="Spoon" type="ColorRect" parent="." unique_id=238815963]
+offset_left = -15.0
+offset_right = 15.0
+offset_bottom = 200.0
+mouse_filter = 2
+color = Color(0.76080865, 0.663367, 0.9248517, 1)
+
+[node name="Hand" type="ColorRect" parent="." unique_id=791603357]
+offset_left = -60.0
+offset_top = 150.0
+offset_right = 340.0
+offset_bottom = 650.0
+mouse_filter = 2
+color = Color(1, 0.39607844, 1, 1)
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=664609485]
+visible = false
+offset_left = -60.0
+offset_top = -47.0
+offset_right = 60.0
+offset_bottom = -20.0
+mouse_filter = 2

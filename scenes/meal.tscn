@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://cxgt8sdmv08y3" path="res://scripts/player_input.gd" id="2_h5j1x"]
 [ext_resource type="Script" uid="uid://bocapah6bgwes" path="res://scripts/flavor_slots.gd" id="3_1y72y"]
 [ext_resource type="PackedScene" uid="uid://bwwxcfkmchkxp" path="res://scenes/parent_hand.tscn" id="3_32smd"]
+[ext_resource type="PackedScene" uid="uid://deaex6stwkemf" path="res://scenes/player_spoon.tscn" id="4_fx0ee"]
 [ext_resource type="Script" uid="uid://d1ia2f8y2naj2" path="res://scripts/suspicion.gd" id="5_n3j7g"]
 [ext_resource type="Resource" uid="uid://c25vm1mybxnc0" path="res://data/numbers.tres" id="7_114m0"]
 
@@ -89,13 +90,8 @@ offset_bottom = 1020.0
 mouse_filter = 2
 color = Color(0.22432056, 0.5613117, 0.4832812, 1)
 
-[node name="SpoonHand" type="ColorRect" parent="." unique_id=1678110515]
-offset_left = 900.0
-offset_top = 440.0
-offset_right = 1300.0
-offset_bottom = 940.0
-mouse_filter = 2
-color = Color(0.62186503, 0.43675435, 0.45010257, 1)
+[node name="PlayerSpoon" parent="." unique_id=1993367166 instance=ExtResource("4_fx0ee")]
+position = Vector2(960, 440)
 
 [node name="FlavorSlots" type="Node2D" parent="." unique_id=409551541]
 script = ExtResource("3_1y72y")

@@ -18,3 +18,6 @@ func add_wear(worn_received) -> void:
 	if worn_now >= 1:
 		food_licked.emit(licked_flavor)
 		self.queue_free()
+
+func bitten() -> void:
+	self.queue_free()
