@@ -1,5 +1,8 @@
 extends Node2D
 
+func _ready() -> void:
+	$Plate/Tongue.flavor_queue_changed.connect($FlavorSlots.update_labels)
+
 func _on_player_input_action_start(new_action: Variant) -> void:
 	if new_action == PlayerInput.Action.LICK:
 		$Plate.target = 1

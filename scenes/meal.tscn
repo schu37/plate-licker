@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dsoff4cdafl0o" path="res://scripts/meal.gd" id="1_1y72y"]
 [ext_resource type="PackedScene" uid="uid://cavalnetvja8m" path="res://scenes/plate.tscn" id="1_xi6ay"]
 [ext_resource type="Script" uid="uid://cxgt8sdmv08y3" path="res://scripts/player_input.gd" id="2_h5j1x"]
+[ext_resource type="Script" uid="uid://bocapah6bgwes" path="res://scripts/flavor_slots.gd" id="3_1y72y"]
 
 [node name="Meal" type="Node2D" unique_id=444589638]
 script = ExtResource("1_1y72y")
@@ -97,6 +98,45 @@ offset_right = 1300.0
 offset_bottom = 940.0
 mouse_filter = 2
 color = Color(0.62186503, 0.43675435, 0.45010257, 1)
+
+[node name="FlavorSlots" type="Node2D" parent="." unique_id=409551541]
+script = ExtResource("3_1y72y")
+
+[node name="OldPanel" type="Panel" parent="FlavorSlots" unique_id=427233213]
+offset_left = 575.0
+offset_top = 650.0
+offset_right = 635.0
+offset_bottom = 710.0
+mouse_filter = 2
+
+[node name="OldLabel" type="Label" parent="FlavorSlots/OldPanel" unique_id=2025009711]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "-"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NewPanel" type="Panel" parent="FlavorSlots" unique_id=2074713816]
+offset_left = 645.0
+offset_top = 650.0
+offset_right = 705.0
+offset_bottom = 710.0
+mouse_filter = 2
+
+[node name="NewLabel" type="Label" parent="FlavorSlots/NewPanel" unique_id=703785794]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "-"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="PlayerInput" type="Node" parent="." unique_id=1815476688]
 script = ExtResource("2_h5j1x")

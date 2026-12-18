@@ -1,3 +1,5 @@
+class_name Food
+
 extends Node2D
 
 enum Flavor {SWEET, SALTY, SOUR, SPICY}
