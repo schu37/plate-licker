@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://i44ee84are85"]
+
+[ext_resource type="Script" uid="uid://d32aerwa1geyn" path="res://scripts/diner.gd" id="1_qnxsb"]
+[ext_resource type="Script" uid="uid://cp8tcjxg6o0ks" path="res://scripts/ring.gd" id="1_rowbu"]
+
+[node name="Diner" type="Node2D" unique_id=733509592]
+script = ExtResource("1_qnxsb")
+
+[node name="Body" type="ColorRect" parent="." unique_id=785549010]
+offset_left = -120.0
+offset_top = 70.0
+offset_right = 120.0
+offset_bottom = 370.0
+mouse_filter = 2
+color = Color(0.5803922, 0.41568628, 0.68235296, 1)
+
+[node name="Head" type="ColorRect" parent="." unique_id=2123060017]
+offset_left = -90.0
+offset_top = -90.0
+offset_right = 90.0
+offset_bottom = 90.0
+mouse_filter = 2
+color = Color(0.68235296, 0.39607844, 0.45490196, 1)
+
+[node name="Craving" type="ColorRect" parent="." unique_id=529955674]
+offset_left = -70.0
+offset_top = -165.0
+offset_right = 70.0
+offset_bottom = -100.0
+mouse_filter = 2
+color = Color(0.24705882, 0.53333336, 0.654902, 1)
+
+[node name="RaisedSpoon" type="ColorRect" parent="." unique_id=85876096]
+visible = false
+offset_left = 100.0
+offset_top = -150.0
+offset_right = 130.0
+offset_bottom = 50.0
+mouse_filter = 2
+color = Color(0.6973137, 0.58910984, 0.37339917, 1)
+
+[node name="Ring" type="Node2D" parent="." unique_id=1900077610]
+script = ExtResource("1_rowbu")

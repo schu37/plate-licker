@@ -36,6 +36,7 @@ func _on_player_input_action_start(new_action: Variant) -> void:
 		
 		if spoon_bite_food == null:
 			print("spoon touch food: none")
+			$PlayerSpoon.shake()
 		else:
 			print("spoon touch food: ", spoon_bite_food.name)
 			if $Suspicion.cur_suspicion_val <= $Suspicion.suspicion_red_line:
