@@ -6,7 +6,15 @@ func _ready() -> void:
 	$Plate/Tongue.flavor_queue_changed.connect($FlavorSlots.update_labels)
 	$Suspicion.suspicion_changed.connect($ParentHand.parent_hand_move_progress)
 	$PlayerSpoon.bite_done.connect(_on_spoon_bite_done)
-	
+	$Suspicion.caught.connect(_action_locked)
+
+func _action_locked() -> void:
+	$PlayerInput.set_locked()
+	$Plate/Tongue.empty_flavor_queue()
+	await get_tree().create_timer(3, false).timeout
+	$Suspicion.get_caught_reset_to_red_line()
+	$PlayerInput.locked = false
+
 func _on_spoon_bite_done(food: Food) -> void:
 	if is_instance_valid(food):
 		food.bitten()

@@ -5,10 +5,22 @@ enum Action {NONE, LICK, SPOON}
 signal action_start(new_action)
 signal action_end(new_action)
 var current_action = Action.NONE
+var locked = false
+
+func set_locked() -> void:
+	locked = true
+	if current_action != Action.NONE :
+		action_end.emit(current_action)
+		current_action = Action.NONE
+		print("set_locked")
 	
 func _unhandled_input(event: InputEvent) -> void:
+	if locked:
+		return
+		
 	if current_action != Action.NONE:
 		return
+		
 	if event.is_action_pressed("lick"):
 		current_action = Action.LICK
 		action_start.emit(current_action)

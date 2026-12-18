@@ -10,10 +10,16 @@ var licking: bool
 var suspicion_red_line = 0
 
 signal suspicion_changed(new_suspicion)
+signal caught()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
+	
+## Reset suspicion when get caught
+func get_caught_reset_to_red_line () -> void:
+	cur_suspicion_val = suspicion_red_line
+	suspicion_changed.emit(cur_suspicion_val)
 	
 func _well_behavor() -> void:
 	cur_suspicion_val = max((cur_suspicion_val - numbers.bite_suspicion), 
@@ -26,3 +32,6 @@ func _process(delta: float) -> void:
 		cur_suspicion_val += numbers.suspicion_lick_rate * delta
 		cur_suspicion_val =clampf(cur_suspicion_val, 0, 100)
 		suspicion_changed.emit(cur_suspicion_val)
+		
+		if cur_suspicion_val >= 100:
+			caught.emit()
