@@ -4,6 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://cavalnetvja8m" path="res://scenes/plate.tscn" id="1_xi6ay"]
 [ext_resource type="Script" uid="uid://cxgt8sdmv08y3" path="res://scripts/player_input.gd" id="2_h5j1x"]
 [ext_resource type="Script" uid="uid://bocapah6bgwes" path="res://scripts/flavor_slots.gd" id="3_1y72y"]
+[ext_resource type="PackedScene" uid="uid://bwwxcfkmchkxp" path="res://scenes/parent_hand.tscn" id="3_32smd"]
+[ext_resource type="Script" uid="uid://d1ia2f8y2naj2" path="res://scripts/suspicion.gd" id="5_n3j7g"]
+[ext_resource type="Resource" uid="uid://c25vm1mybxnc0" path="res://data/numbers.tres" id="7_114m0"]
 
 [node name="Meal" type="Node2D" unique_id=444589638]
 script = ExtResource("1_1y72y")
@@ -67,13 +70,8 @@ color = Color(0.4392157, 0.5019608, 0.5647059, 1)
 position = Vector2(640, 590)
 scale = Vector2(0.7, 0.27)
 
-[node name="ParentHand" type="ColorRect" parent="." unique_id=995087323]
-offset_left = -760.0
-offset_top = 330.0
-offset_right = 40.0
-offset_bottom = 780.0
-mouse_filter = 2
-color = Color(0.5973429, 0.47806728, 0.13883153, 1)
+[node name="ParentHand" parent="." unique_id=581895116 instance=ExtResource("3_32smd")]
+position = Vector2(40, 330)
 
 [node name="WaiterHand" type="ColorRect" parent="." unique_id=516539500]
 offset_left = 1290.0
@@ -140,6 +138,10 @@ vertical_alignment = 1
 
 [node name="PlayerInput" type="Node" parent="." unique_id=1815476688]
 script = ExtResource("2_h5j1x")
+
+[node name="Suspicion" type="Node" parent="." unique_id=898477622]
+script = ExtResource("5_n3j7g")
+numbers = ExtResource("7_114m0")
 
 [connection signal="action_end" from="PlayerInput" to="." method="_on_player_input_action_end"]
 [connection signal="action_start" from="PlayerInput" to="." method="_on_player_input_action_start"]
