@@ -8,7 +8,27 @@ func _ready() -> void:
 	$Suspicion.suspicion_changed.connect($ParentHand.parent_hand_move_progress)
 	$PlayerSpoon.bite_done.connect(_on_spoon_bite_done)
 	$Suspicion.caught.connect(_action_locked)
-	$Plate.lowered_plate.connect($Diner.plate_down)
+	$Plate.lowered_plate.connect(_lower_plate)
+
+func _lower_plate() -> void:
+	$Diner.plate_down()
+	if !($Diner.cur_state == Diner.State.TEMPTED):
+		return
+		
+	if !($Plate/Tongue.flavor_queue.size() == 2):
+		return
+		
+	var temp_arr_1 = $Plate/Tongue.flavor_queue.duplicate()
+	var temp_arr_2 = $Diner.craving_flavor_arr.duplicate()
+	temp_arr_1.sort()
+	temp_arr_2.sort()
+	if temp_arr_1 != temp_arr_2:
+		return
+	
+	else:
+		$Diner.set_state(Diner.State.JOINED)
+		$Plate/Tongue.empty_flavor_queue()
+
 
 func _action_locked() -> void:
 	$PlayerInput.set_locked()
