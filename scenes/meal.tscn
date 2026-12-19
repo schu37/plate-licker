@@ -13,6 +13,8 @@
 
 [node name="Meal" type="Node2D" unique_id=444589638]
 script = ExtResource("1_1y72y")
+spoons_needed = 2
+endless_plate = true
 
 [node name="Wall" type="ColorRect" parent="." unique_id=1154340484]
 offset_right = 1280.0
@@ -36,14 +38,34 @@ offset_bottom = 230.0
 mouse_filter = 2
 color = Color(0.4988581, 0.47019482, 0.61574847, 1)
 
+[node name="SpoonNumber" type="Label" parent="Chalkboard" unique_id=1456672873]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 30.0
+offset_right = 169.0
+offset_bottom = 53.0
+text = "Spoon Number: 0 / 2"
+
 [node name="PlateNumber" type="Label" parent="Chalkboard" unique_id=1262305210]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 10.0
+offset_top = 100.0
+offset_right = 109.0
+offset_bottom = 123.0
 text = "Plates Left: 2"
 
-[node name="Diner" parent="." unique_id=733509592 instance=ExtResource("2_j5mg8")]
-position = Vector2(780, 230)
+[node name="Diners" type="Node2D" parent="." unique_id=1469906834]
+
+[node name="Diner1" parent="Diners" unique_id=733509592 instance=ExtResource("2_j5mg8")]
+position = Vector2(480, 230)
+craving_flavor_arr = Array[int]([0, 1])
+
+[node name="Diner2" parent="Diners" unique_id=2112341844 instance=ExtResource("2_j5mg8")]
+position = Vector2(740, 230)
+craving_flavor_arr = Array[int]([1, 2])
+
+[node name="Diner3" parent="Diners" unique_id=594481286 instance=ExtResource("2_j5mg8")]
+position = Vector2(1000, 230)
 craving_flavor_arr = Array[int]([0, 2])
 
 [node name="Table" type="ColorRect" parent="." unique_id=917176473]
@@ -120,5 +142,13 @@ script = ExtResource("2_h5j1x")
 script = ExtResource("5_n3j7g")
 numbers = ExtResource("7_114m0")
 
+[node name="FinishButton" type="Button" parent="." unique_id=1560394212]
+offset_left = 200.0
+offset_top = 150.0
+offset_right = 259.0
+offset_bottom = 181.0
+text = "Finish!"
+
 [connection signal="action_end" from="PlayerInput" to="." method="_on_player_input_action_end"]
 [connection signal="action_start" from="PlayerInput" to="." method="_on_player_input_action_start"]
+[connection signal="pressed" from="FinishButton" to="." method="_on_finish_button_pressed"]

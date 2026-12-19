@@ -1,14 +1,21 @@
 extends Node2D
 
+@export var spoons_needed: int = 2
+@export var endless_plate: bool = true
+
 var spoon_bite_food: Food
 var spoon_diner: Diner
-
 var plate_1_flavor = [Food.Flavor.SWEET, Food.Flavor.SALTY, Food.Flavor.SOUR]
 var plate_2_flavor = [Food.Flavor.SWEET, Food.Flavor.SPICY, Food.Flavor.SOUR]
 var plate_3_flavor = [Food.Flavor.SALTY, Food.Flavor.SPICY, Food.Flavor.SWEET]
 var plates_flavors_arr = [plate_1_flavor, plate_2_flavor, plate_3_flavor]
 var plates_flavors_arr_index = 0
 var swapping_plate = false
+var meal_over = false
+
+signal meal_won
+signal meal_lost
+
 
 func _ready() -> void:
 	$Plate/Tongue.flavor_queue_changed.connect($FlavorSlots.update_labels)
@@ -20,31 +27,55 @@ func _ready() -> void:
 	$WaiterHand.plate_away.connect(_on_plate_away)
 	$WaiterHand.swap_done.connect(_on_swap_done)
 	plates_flavors_arr_index += 1
+	if endless_plate: $Chalkboard/PlateNumber.visible = false
+	$FinishButton.visible = false
+	
+	check_meal_end()
+	
+func end_meal(won: bool) -> void:
+	if meal_over:
+		return
+	else:
+		meal_over = true
+		$PlayerInput.set_locked()
+		$FinishButton.visible = false
+		if won:
+			emit_signal("meal_won")
+		else:
+			emit_signal("meal_lost")
+			
+		print("GAME RESULT: " + str(won))
 
 func _lower_plate() -> void:
-	$Diner.plate_down()
-	if !($Diner.cur_state == Diner.State.TEMPTED):
-		return
+	for diner in $Diners.get_children():
+		diner.plate_down()
 		
-	if !($Plate/Tongue.flavor_queue.size() == 2):
-		return
-		
-	var temp_arr_1 = $Plate/Tongue.flavor_queue.duplicate()
-	var temp_arr_2 = $Diner.craving_flavor_arr.duplicate()
-	temp_arr_1.sort()
-	temp_arr_2.sort()
-	if temp_arr_1 != temp_arr_2:
-		return
-	
-	else:
-		$Diner.set_state(Diner.State.JOINED)
-		$Plate/Tongue.empty_flavor_queue()
-
+	for diner in $Diners.get_children():
+		if !(diner.cur_state == Diner.State.TEMPTED):
+			continue
+			
+		if !($Plate/Tongue.flavor_queue.size() == 2):
+			continue
+			
+		var temp_arr_1 = $Plate/Tongue.flavor_queue.duplicate()
+		var temp_arr_2 = diner.craving_flavor_arr.duplicate()
+		temp_arr_1.sort()
+		temp_arr_2.sort()
+		if temp_arr_1 != temp_arr_2:
+			continue
+		else:
+#			for the 1st match, joined, break loop.
+			diner.set_state(Diner.State.JOINED)
+			$Plate/Tongue.empty_flavor_queue()
+			break
+			
+	check_meal_end()
 
 func _action_locked() -> void:
 	$PlayerInput.set_locked()
 	$Plate/Tongue.empty_flavor_queue()
 	await get_tree().create_timer(3, false).timeout
+	if meal_over: return
 	$Suspicion.get_caught_reset_to_red_line()
 	$PlayerInput.locked = false
 
@@ -53,9 +84,12 @@ func _on_spoon_bite_done(food: Food) -> void:
 		food.bitten()
 		$Suspicion._well_behavor()
 		$Plate/Tongue.drop_oldest_flavor()
-	
-	if ($Diner.cur_state != Diner.State.JOINED) and ($Diner.cur_state != Diner.State.BLAMED):
-		$Diner.ring_value -= 0.25
+		
+	for diner in $Diners.get_children():
+		if (diner.cur_state != Diner.State.JOINED) and (diner.cur_state != Diner.State.BLAMED):
+			diner.ring_value -= 0.25
+
+	check_meal_end()
 
 func _on_player_input_action_start(new_action: Variant) -> void:
 	if new_action == PlayerInput.Action.LICK:
@@ -64,19 +98,22 @@ func _on_player_input_action_start(new_action: Variant) -> void:
 		
 		$Plate.target = 1
 		$Suspicion.licking = true
-		$Diner.plate_up = true
-		$Diner.update_craving()
+		for diner in $Diners.get_children():
+			diner.plate_up = true
+			diner.update_craving()
 		
 	if new_action == PlayerInput.Action.SPOON:
 		var cur_mouse_position
 		cur_mouse_position = get_global_mouse_position()
-		if (Rect2(-120, -90, 240, 280).has_point($Diner.to_local(cur_mouse_position)) 
-			and ($Diner.cur_state != Diner.State.JOINED) and ($Diner.cur_state != Diner.State.BLAMED)):
-			spoon_diner = $Diner
-			spoon_diner.pointed_at = true
-			$Suspicion.pointing = spoon_diner.pointed_at
-			$PlayerSpoon.start_point(spoon_diner)
-			return
+		for diner in $Diners.get_children():
+			if (Rect2(-120, -90, 240, 280).has_point(diner.to_local(cur_mouse_position)) 
+				and (diner.cur_state != Diner.State.JOINED) 
+				and (diner.cur_state != Diner.State.BLAMED)):
+				spoon_diner = diner
+				spoon_diner.pointed_at = true
+				$Suspicion.pointing = spoon_diner.pointed_at
+				$PlayerSpoon.start_point(spoon_diner)
+				return
 			
 		if swapping_plate:
 			$PlayerSpoon.shake()
@@ -111,13 +148,60 @@ func _on_player_input_action_end(new_action: Variant) -> void:
 			$Suspicion.pointing = spoon_diner.pointed_at
 			spoon_diner = null
 			
-func _on_plate_away() -> void:			
-		$Plate.fill(plates_flavors_arr[plates_flavors_arr_index])
-		plates_flavors_arr_index += 1
-		$Chalkboard/PlateNumber.text = "Plates Left: " + str(plates_flavors_arr.size() - plates_flavors_arr_index)
+func _on_plate_away() -> void:
+	$Plate.fill(plates_flavors_arr[plates_flavors_arr_index])
+	plates_flavors_arr_index += 1
+	$Chalkboard/PlateNumber.text = ("Plates Left: " 
+		+ str(plates_flavors_arr.size() - plates_flavors_arr_index))
+	if endless_plate:
+		if (plates_flavors_arr.size() - plates_flavors_arr_index) == 0:
+			plates_flavors_arr_index = 0
+			
+func check_meal_end() -> void:
+	var cur_num_diner_joined = 0
+	var cur_num_food_left = count_food_left()
+	
+#	Winning Case
+	for diner:Diner in $Diners.get_children():
+		if diner.cur_state == Diner.State.JOINED:
+			cur_num_diner_joined += 1
+			
+	$Chalkboard/SpoonNumber.text = ("Spoon Raised: " + str(cur_num_diner_joined) 
+			+ " / " + str(spoons_needed))
+		
+	if cur_num_diner_joined == $Diners.get_children().size():
+		end_meal(true)
+		return
+		
+	if cur_num_diner_joined >= spoons_needed:
+		$FinishButton.visible = true
+		
+	if endless_plate == true:
+		return
+	
+	if cur_num_food_left == 0:
+		end_meal(cur_num_diner_joined >= spoons_needed)
+		return
+	
+	if ((cur_num_diner_joined < spoons_needed) 
+		and ((cur_num_food_left + $Plate/Tongue.flavor_queue.size()) 
+		< 2 * (spoons_needed - cur_num_diner_joined))):
+			end_meal(false)
 
+func count_food_left() -> int:
+	var cur_food_left_total = 0
+	
+	for food:Food in $Plate/Foods.get_children():
+		if !food.is_queued_for_deletion():
+			cur_food_left_total += 1
+	
+	for i in range(plates_flavors_arr_index, plates_flavors_arr.size()):
+		cur_food_left_total+= plates_flavors_arr[i].size()
+	
+	return cur_food_left_total
+	
 func _on_swap_done() -> void:
-		swapping_plate = false
+	swapping_plate = false
 		
 func _process(delta: float) -> void:
 #	Check when swaping plates
@@ -127,4 +211,6 @@ func _process(delta: float) -> void:
 		and (plates_flavors_arr_index < plates_flavors_arr.size())):
 			swapping_plate = true
 			$WaiterHand.waiter_hand_clear_reset_plate($Plate)
-	
+
+func _on_finish_button_pressed() -> void:
+	end_meal(true)

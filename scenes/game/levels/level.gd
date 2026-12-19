@@ -16,9 +16,19 @@ var level_state : LevelState
 	#%TutorialManager.open_tutorials()
 	#level_state.tutorial_read = true
 	#GlobalState.save()
+	
+func _on_meal_won() -> void:
+	emit_signal("level_won", next_level_path)
+	
+func _on_meal_lost() -> void:
+	emit_signal("level_lost")
+	
 
 func _ready() -> void:
 	level_state = GameState.get_level_state(scene_file_path)
+	if has_node("Meal"):
+		$Meal.meal_won.connect(_on_meal_won)
+		$Meal.meal_lost.connect(_on_meal_lost)
 	#if not level_state.tutorial_read:
 		#open_tutorials()
 #

@@ -4,7 +4,6 @@ extends Node2D
 
 @export var craving_flavor_arr: Array[Food.Flavor] = []
 @export var numbers: GameNumbers
-
 enum State {EATING, NOTICING, TEMPTED, JOINED, BLAMED}
 
 var cur_state: State
