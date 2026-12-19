@@ -6,8 +6,8 @@ extends Node2D
 var spoon_bite_food: Food
 var spoon_diner: Diner
 var plate_1_flavor = [Food.Flavor.SWEET, Food.Flavor.SALTY, Food.Flavor.SOUR]
-var plate_2_flavor = [Food.Flavor.SWEET, Food.Flavor.SPICY, Food.Flavor.SOUR]
-var plate_3_flavor = [Food.Flavor.SALTY, Food.Flavor.SPICY, Food.Flavor.SWEET]
+var plate_2_flavor = [Food.Flavor.SWEET, Food.Flavor.SALTY, Food.Flavor.SOUR]
+var plate_3_flavor = [Food.Flavor.SALTY, Food.Flavor.SOUR, Food.Flavor.SWEET]
 var plates_flavors_arr = [plate_1_flavor, plate_2_flavor, plate_3_flavor]
 var plates_flavors_arr_index = 0
 var swapping_plate = false

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://b65o3m3c3iptt" path="res://scripts/food.gd" id="1_xven1"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8w0r3"]
-bg_color = Color(0.54618174, 0.6308571, 0.5068922, 1)
+bg_color = Color(1, 1, 1, 1)
 corner_radius_top_left = 75
 corner_radius_top_right = 75
 corner_radius_bottom_right = 75
