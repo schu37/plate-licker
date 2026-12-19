@@ -3,13 +3,21 @@ class_name Food
 extends Node2D
 
 enum Flavor {SWEET, SALTY, SOUR, SPICY}
+
+const FOOD_COLOR_DICT = {Food.Flavor.SWEET: Color("#FF6B9E"),
+						Food.Flavor.SALTY: Color("#4A90E2"),
+						Food.Flavor.SOUR: Color("#B8E986"),
+						Food.Flavor.SPICY: Color("#E63946")}
+
+@export var licked_flavor : Flavor
 var worn_now = 0.0
 var food_start_scale = Vector2(1, 1)
 var food_end_scale = Vector2(0.3, 0.3)
 
 signal food_licked(flavor)
 
-@export var licked_flavor : Flavor
+func _ready() -> void:
+	modulate = FOOD_COLOR_DICT[licked_flavor]
 
 func add_wear(worn_received) -> void:
 	worn_now += worn_received

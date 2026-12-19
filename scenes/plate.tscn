@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://cmhm6l1u0nxeg" path="res://scripts/plate.gd" id="1_u60wi"]
 [ext_resource type="PackedScene" uid="uid://003qpm57etjv" path="res://scenes/tongue.tscn" id="2_2x0a8"]
-[ext_resource type="PackedScene" uid="uid://xsvnvk3hn28c" path="res://scenes/food.tscn" id="2_qy4xk"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u60wi"]
 bg_color = Color(0.95173603, 0.9655207, 0.993841, 1)
@@ -24,19 +23,5 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_u60wi")
 
 [node name="Foods" type="Node2D" parent="." unique_id=1814386714]
-
-[node name="Food1" parent="Foods" unique_id=1723523477 instance=ExtResource("2_qy4xk")]
-modulate = Color(0.78431374, 0.5882353, 0.23529412, 1)
-position = Vector2(0, -170)
-
-[node name="Food2" parent="Foods" unique_id=1136871953 instance=ExtResource("2_qy4xk")]
-modulate = Color(0.8784314, 0.47843137, 0.1882353, 1)
-position = Vector2(-147, 85)
-licked_flavor = 1
-
-[node name="Food3" parent="Foods" unique_id=1431414823 instance=ExtResource("2_qy4xk")]
-modulate = Color(0.9607843, 0.8784314, 0.3137255, 1)
-position = Vector2(147, 85)
-licked_flavor = 2
 
 [node name="Tongue" parent="." unique_id=749637942 instance=ExtResource("2_2x0a8")]

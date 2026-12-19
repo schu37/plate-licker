@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://bocapah6bgwes" path="res://scripts/flavor_slots.gd" id="3_1y72y"]
 [ext_resource type="PackedScene" uid="uid://bwwxcfkmchkxp" path="res://scenes/parent_hand.tscn" id="3_32smd"]
 [ext_resource type="PackedScene" uid="uid://deaex6stwkemf" path="res://scenes/player_spoon.tscn" id="4_fx0ee"]
+[ext_resource type="PackedScene" uid="uid://dymp0mjk7vthd" path="res://scenes/waiter_hand.tscn" id="5_105he"]
 [ext_resource type="Script" uid="uid://d1ia2f8y2naj2" path="res://scripts/suspicion.gd" id="5_n3j7g"]
 [ext_resource type="Resource" uid="uid://c25vm1mybxnc0" path="res://data/numbers.tres" id="7_114m0"]
 
@@ -35,6 +36,12 @@ offset_bottom = 230.0
 mouse_filter = 2
 color = Color(0.4988581, 0.47019482, 0.61574847, 1)
 
+[node name="PlateNumber" type="Label" parent="Chalkboard" unique_id=1262305210]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Plates Left: 2"
+
 [node name="Diner" parent="." unique_id=733509592 instance=ExtResource("2_j5mg8")]
 position = Vector2(780, 230)
 craving_flavor_arr = Array[int]([0, 2])
@@ -53,13 +60,8 @@ scale = Vector2(0.7, 0.27)
 [node name="ParentHand" parent="." unique_id=581895116 instance=ExtResource("3_32smd")]
 position = Vector2(40, 330)
 
-[node name="WaiterHand" type="ColorRect" parent="." unique_id=516539500]
-offset_left = 1290.0
-offset_top = 380.0
-offset_right = 1990.0
-offset_bottom = 780.0
-mouse_filter = 2
-color = Color(0.54031116, 0.36204308, 0.8959128, 1)
+[node name="WaiterHand" parent="." unique_id=2105892693 instance=ExtResource("5_105he")]
+position = Vector2(1300, 560)
 
 [node name="LeftHand" type="ColorRect" parent="." unique_id=1894835985]
 offset_left = 230.0
