@@ -37,6 +37,7 @@ color = Color(0.4988581, 0.47019482, 0.61574847, 1)
 
 [node name="Diner" parent="." unique_id=733509592 instance=ExtResource("2_j5mg8")]
 position = Vector2(780, 230)
+craving_flavor_arr = Array[int]([0, 2])
 
 [node name="Table" type="ColorRect" parent="." unique_id=917176473]
 offset_top = 420.0

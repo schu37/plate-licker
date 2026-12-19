@@ -7,7 +7,7 @@ const POSITION_LIMIT = 280
 var previous_position: Vector2
 var was_visible: bool
 var food_was_touched: bool
-var flavor_queue = []
+var flavor_queue: Array[Food.Flavor]
 
 signal flavor_queue_changed(cur_flavor_queue)
 

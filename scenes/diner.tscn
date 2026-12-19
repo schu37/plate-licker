@@ -2,9 +2,11 @@
 
 [ext_resource type="Script" uid="uid://d32aerwa1geyn" path="res://scripts/diner.gd" id="1_qnxsb"]
 [ext_resource type="Script" uid="uid://cp8tcjxg6o0ks" path="res://scripts/ring.gd" id="1_rowbu"]
+[ext_resource type="Resource" uid="uid://c25vm1mybxnc0" path="res://data/numbers.tres" id="2_bh3g3"]
 
 [node name="Diner" type="Node2D" unique_id=733509592]
 script = ExtResource("1_qnxsb")
+numbers = ExtResource("2_bh3g3")
 
 [node name="Body" type="ColorRect" parent="." unique_id=785549010]
 offset_left = -120.0
@@ -29,6 +31,21 @@ offset_right = 70.0
 offset_bottom = -100.0
 mouse_filter = 2
 color = Color(0.24705882, 0.53333336, 0.654902, 1)
+
+[node name="First" type="Label" parent="Craving" unique_id=145837149]
+layout_mode = 0
+offset_right = 70.0
+offset_bottom = 65.0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Second" type="Label" parent="Craving" unique_id=202260055]
+layout_mode = 0
+offset_left = 70.0
+offset_right = 140.0
+offset_bottom = 65.0
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="RaisedSpoon" type="ColorRect" parent="." unique_id=85876096]
 visible = false

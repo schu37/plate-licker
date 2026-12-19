@@ -8,6 +8,7 @@ const SUSPICION_MAX = 100
 var cur_suspicion_val = 0
 var licking: bool
 var suspicion_red_line = 0
+var pointing: bool
 
 signal suspicion_changed(new_suspicion)
 signal caught()
@@ -30,8 +31,12 @@ func _well_behavor() -> void:
 func _process(delta: float) -> void:
 	if licking:
 		cur_suspicion_val += numbers.suspicion_lick_rate * delta
+	
+	if pointing:
+		cur_suspicion_val += numbers.suspicion_point_rate * delta
+
+	if pointing or licking:
 		cur_suspicion_val =clampf(cur_suspicion_val, 0, 100)
 		suspicion_changed.emit(cur_suspicion_val)
-		
 		if cur_suspicion_val >= 100:
 			caught.emit()

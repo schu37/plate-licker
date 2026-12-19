@@ -1,6 +1,6 @@
 extends Node2D
 
-func update_labels(flavor_queue) -> void :
+func update_labels(flavor_queue: Array[Food.Flavor]) -> void :
 	if flavor_queue.size() >= 1:
 		$OldPanel/OldLabel.text = Food.Flavor.keys()[flavor_queue[0]]
 	else:
