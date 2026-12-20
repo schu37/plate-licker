@@ -9,6 +9,8 @@ const plate_raise_scale = Vector2(1, 1)
 const plate_lift_time = 0.25
 const FOOD_SCENE = preload("res://scenes/food.tscn")
 const FOOD_LOC_IN_PLATE_ARR = [Vector2(0, -170), Vector2(-147, 85), Vector2(147, 85)]
+const FOOD_LOC_IN_PLATE_ARR_2 = [Vector2(-120, -120), Vector2(120, -120), 
+	Vector2(-120, 120), Vector2(120, 120)]
 
 var lift = 0.0
 var prev_lift = 0.0
@@ -18,11 +20,16 @@ var slide = 0.0
 signal lowered_plate()
 
 func fill(plate_flavors) -> void:
+	var level_food_plate_list = FOOD_LOC_IN_PLATE_ARR
+	if plate_flavors.size() == 4:
+		level_food_plate_list = FOOD_LOC_IN_PLATE_ARR_2
+		
 	for i in plate_flavors.size():
 		var cur_food: Food = FOOD_SCENE.instantiate()
 		cur_food.licked_flavor = plate_flavors[i]
-		cur_food.position = FOOD_LOC_IN_PLATE_ARR[i]
+		cur_food.position = level_food_plate_list[i]
 		$Foods.add_child(cur_food)
+		
 	$Tongue.connect_foods()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

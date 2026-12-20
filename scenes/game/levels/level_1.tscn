@@ -5,5 +5,6 @@
 
 [node name="Level1" type="Node2D" unique_id=1636624198]
 script = ExtResource("1_v68yw")
+next_level_path = "uid://b6x78xgw82y25"
 
 [node name="Meal" parent="." unique_id=444589638 instance=ExtResource("2_22yhj")]

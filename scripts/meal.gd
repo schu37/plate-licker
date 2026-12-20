@@ -3,17 +3,19 @@ extends Node2D
 @export var spoons_needed: int = 2
 @export var endless_plate: bool = true
 @export var tries = 0
+@export var plate_1_flavor: Array[Food.Flavor] = [Food.Flavor.SWEET, Food.Flavor.SALTY, Food.Flavor.SOUR]
+@export var plate_2_flavor: Array[Food.Flavor] = [Food.Flavor.SWEET, Food.Flavor.SALTY, Food.Flavor.SOUR]
+@export var plate_3_flavor: Array[Food.Flavor] = [Food.Flavor.SALTY, Food.Flavor.SOUR, Food.Flavor.SWEET]
+@export var has_night = false
 
 var spoon_bite_food: Food
 var spoon_diner: Diner
-var plate_1_flavor = [Food.Flavor.SWEET, Food.Flavor.SALTY, Food.Flavor.SOUR]
-var plate_2_flavor = [Food.Flavor.SWEET, Food.Flavor.SALTY, Food.Flavor.SOUR]
-var plate_3_flavor = [Food.Flavor.SALTY, Food.Flavor.SOUR, Food.Flavor.SWEET]
-var plates_flavors_arr = [plate_1_flavor, plate_2_flavor, plate_3_flavor]
+var plates_flavors_arr = []
 var plates_flavors_arr_index = 0
 var swapping_plate = false
 var meal_over = false
 var cur_num_diner_joined = 0
+var is_night:bool
 
 # default unlimited tries
 var num_spoon_up_total: int = 0
@@ -23,6 +25,7 @@ signal meal_won
 signal meal_lost
 
 func _ready() -> void:
+	plates_flavors_arr = [plate_1_flavor, plate_2_flavor, plate_3_flavor]
 	$Plate/Tongue.flavor_queue_changed.connect($FlavorSlots.update_labels)
 	$Suspicion.suspicion_changed.connect($ParentHand.parent_hand_move_progress)
 	$PlayerSpoon.bite_done.connect(_on_spoon_bite_done)
@@ -187,6 +190,13 @@ func _on_player_input_action_end(new_action: Variant) -> void:
 			spoon_diner = null
 			
 func _on_plate_away() -> void:
+	if plates_flavors_arr_index == 1:
+		#	Night setting
+		if has_night: 
+			is_night = true
+			set_suspicion_speed()
+			$NightLayer.visible = true
+		
 	$Plate.fill(plates_flavors_arr[plates_flavors_arr_index])
 	plates_flavors_arr_index += 1
 	$Chalkboard/PlateNumber.text = ("Plates Left: " 
@@ -204,7 +214,9 @@ func check_meal_end() -> void:
 	for diner:Diner in $Diners.get_children():
 		if diner.cur_state == Diner.State.JOINED:
 			cur_num_diner_joined += 1
-			
+	
+	set_suspicion_speed()
+	
 	$Chalkboard/SpoonNumber.text = ("Spoon Raised: " + str(cur_num_diner_joined) 
 			+ " / " + str(spoons_needed))
 		
@@ -238,10 +250,20 @@ func count_food_left() -> int:
 		cur_food_left_total+= plates_flavors_arr[i].size()
 	
 	return cur_food_left_total
+
+func set_suspicion_speed() -> void:
+	var val_if_night_speed_up = 1
+	if is_night: 
+		val_if_night_speed_up = 1.25
+		$Sky.color = Color("00008b")
+	$Suspicion.speed = max(1 - 0.15 * cur_num_diner_joined, 0.4) * val_if_night_speed_up
 	
 func _on_swap_done() -> void:
 	swapping_plate = false
-		
+
+func _on_finish_button_pressed() -> void:
+	end_meal(true)
+
 func _process(delta: float) -> void:
 #	Check when swaping plates
 	if ((not swapping_plate) and ($Plate.lift == 0 
@@ -250,6 +272,4 @@ func _process(delta: float) -> void:
 		and (plates_flavors_arr_index < plates_flavors_arr.size())):
 			swapping_plate = true
 			$WaiterHand.waiter_hand_clear_reset_plate($Plate)
-
-func _on_finish_button_pressed() -> void:
-	end_meal(true)
+	

@@ -1,6 +1,43 @@
 [gd_scene format=3 uid="uid://b6x78xgw82y25"]
 
 [ext_resource type="Script" uid="uid://efaql68e7jg7" path="res://scenes/game/levels/level.gd" id="1_p78pl"]
+[ext_resource type="PackedScene" uid="uid://n22omia568vr" path="res://scenes/meal.tscn" id="2_uc0la"]
+[ext_resource type="PackedScene" uid="uid://i44ee84are85" path="res://scenes/diner.tscn" id="3_jdris"]
 
 [node name="Level3" type="Node2D" unique_id=894793306]
 script = ExtResource("1_p78pl")
+
+[node name="Meal" parent="." unique_id=444589638 instance=ExtResource("2_uc0la")]
+spoons_needed = 3
+endless_plate = false
+tries = 3
+plate_1_flavor = Array[int]([0, 1, 2, 3])
+plate_2_flavor = Array[int]([0, 1, 2, 3])
+plate_3_flavor = Array[int]([1, 2, 0, 3])
+has_night = true
+
+[node name="Diner1" parent="Meal/Diners" parent_id_path=PackedInt32Array(444589638, 1469906834) index="0" unique_id=733509592]
+position = Vector2(400, 296)
+scale = Vector2(0.65, 0.65)
+
+[node name="Diner2" parent="Meal/Diners" parent_id_path=PackedInt32Array(444589638, 1469906834) index="1" unique_id=2112341844]
+position = Vector2(560, 296)
+scale = Vector2(0.65, 0.65)
+craving_flavor_arr = Array[int]([2, 3])
+
+[node name="Diner3" parent="Meal/Diners" parent_id_path=PackedInt32Array(444589638, 1469906834) index="2" unique_id=594481286]
+position = Vector2(720, 296)
+scale = Vector2(0.65, 0.65)
+craving_flavor_arr = Array[int]([0, 3])
+
+[node name="Diner4" parent="Meal/Diners" parent_id_path=PackedInt32Array(444589638, 1469906834) index="3" unique_id=1347100083 instance=ExtResource("3_jdris")]
+position = Vector2(880, 296)
+scale = Vector2(0.65, 0.65)
+craving_flavor_arr = Array[int]([1, 2])
+
+[node name="Diner5" parent="Meal/Diners" parent_id_path=PackedInt32Array(444589638, 1469906834) index="4" unique_id=954562431 instance=ExtResource("3_jdris")]
+position = Vector2(1040, 296)
+scale = Vector2(0.65, 0.65)
+craving_flavor_arr = Array[int]([0, 2])
+
+[editable path="Meal"]
