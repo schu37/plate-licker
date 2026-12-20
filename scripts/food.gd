@@ -18,6 +18,7 @@ signal food_licked(flavor)
 
 func _ready() -> void:
 	modulate = FOOD_COLOR_DICT[licked_flavor]
+	$FoodFlavorLabel.text = Food.Flavor.keys()[licked_flavor]
 
 func add_wear(worn_received) -> void:
 	worn_now += worn_received

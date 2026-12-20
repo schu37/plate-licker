@@ -2,6 +2,7 @@ extends Node2D
 
 @export var spoons_needed: int = 2
 @export var endless_plate: bool = true
+@export var tries = 0
 
 var spoon_bite_food: Food
 var spoon_diner: Diner
@@ -12,10 +13,14 @@ var plates_flavors_arr = [plate_1_flavor, plate_2_flavor, plate_3_flavor]
 var plates_flavors_arr_index = 0
 var swapping_plate = false
 var meal_over = false
+var cur_num_diner_joined = 0
+
+# default unlimited tries
+var num_spoon_up_total: int = 0
+var if_tries_limited: bool = false
 
 signal meal_won
 signal meal_lost
-
 
 func _ready() -> void:
 	$Plate/Tongue.flavor_queue_changed.connect($FlavorSlots.update_labels)
@@ -28,6 +33,16 @@ func _ready() -> void:
 	$WaiterHand.swap_done.connect(_on_swap_done)
 	plates_flavors_arr_index += 1
 	if endless_plate: $Chalkboard/PlateNumber.visible = false
+	if $Suspicion.suspicion_red_line == 0: $Redline.visible = false
+	if_tries_limited = (tries > 0)
+	
+	# Unlimited tries
+	if if_tries_limited: 
+		$Chalkboard/TriesNumber.visible = true
+		$Chalkboard/TriesNumber.text = "Tries: " + str(tries)
+	else:
+		$Chalkboard/TriesNumber.visible = false
+		
 	$FinishButton.visible = false
 	
 	check_meal_end()
@@ -72,10 +87,33 @@ func _lower_plate() -> void:
 	check_meal_end()
 
 func _action_locked() -> void:
+	
+	if if_tries_limited:
+		if tries > 0: tries -= 1
+	
+		$Chalkboard/TriesNumber.visible = true
+		$Chalkboard/TriesNumber.text = "Tries: " + str(tries)
+	
+		for diner in $Diners.get_children():
+			if (diner.cur_state != Diner.State.JOINED):
+				diner.ring_value -= 0.2
+			
+	#	Lower the ring by 0.2 for every diner who hasn't joined.
+		$Suspicion.suspicion_red_line += 20
+	
+#		Raise suspicion_red_line by 20, up to 50.
+		$Suspicion.suspicion_red_line = min($Suspicion.suspicion_red_line, 50)
+		$Redline.visible = true
+		$Redline.position.x = 40 + 2.8 * $Suspicion.suspicion_red_line
+	
 	$PlayerInput.set_locked()
 	$Plate/Tongue.empty_flavor_queue()
 	await get_tree().create_timer(3, false).timeout
+	 
+	if tries == 0 and if_tries_limited:
+		end_meal(cur_num_diner_joined >= spoons_needed)
 	if meal_over: return
+	
 	$Suspicion.get_caught_reset_to_red_line()
 	$PlayerInput.locked = false
 
@@ -158,7 +196,8 @@ func _on_plate_away() -> void:
 			plates_flavors_arr_index = 0
 			
 func check_meal_end() -> void:
-	var cur_num_diner_joined = 0
+	
+	cur_num_diner_joined = 0
 	var cur_num_food_left = count_food_left()
 	
 #	Winning Case
