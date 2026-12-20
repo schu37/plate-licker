@@ -16,6 +16,10 @@
 [ext_resource type="Texture2D" uid="uid://bx1ufr5gwprnr" path="res://art/diy/Table.png" id="6_cmjwg"]
 [ext_resource type="Texture2D" uid="uid://ql10g10plj2d" path="res://art/food_cc4/hand_left.png" id="6_ynejh"]
 [ext_resource type="Resource" uid="uid://c25vm1mybxnc0" path="res://data/numbers.tres" id="7_114m0"]
+[ext_resource type="AudioStream" uid="uid://bk3tliprb1u6x" path="res://audio/caught.wav" id="17_g5by1"]
+[ext_resource type="AudioStream" uid="uid://b1hvcf7tbiard" path="res://audio/join.wav" id="18_3e0lg"]
+[ext_resource type="AudioStream" uid="uid://cjbrvmt1bk5fl" path="res://audio/win.wav" id="19_87ff4"]
+[ext_resource type="AudioStream" uid="uid://5dho66l5q47c" path="res://audio/lose.wav" id="20_87ff4"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xf11y"]
 draw_center = false
@@ -129,6 +133,15 @@ offset_right = 76.0
 offset_bottom = 173.0
 text = "Tries: 3"
 
+[node name="Prompt" type="Label" parent="." unique_id=1489673808]
+offset_left = 30.0
+offset_top = 255.0
+offset_right = 320.0
+offset_bottom = 385.0
+theme_override_colors/font_color = Color(0.24619111, 0.24581495, 2.4065375e-08, 1)
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 2
+
 [node name="Diners" type="Node2D" parent="." unique_id=1469906834]
 
 [node name="Diner1" parent="Diners" unique_id=733509592 instance=ExtResource("2_j5mg8")]
@@ -147,8 +160,9 @@ craving_flavor_arr = Array[int]([0, 2])
 diner_texture = ExtResource("4_xf11y")
 
 [node name="Table" type="TextureRect" parent="." unique_id=567931243]
+offset_left = -50.0
 offset_top = 420.0
-offset_right = 1280.0
+offset_right = 1230.0
 offset_bottom = 720.0
 mouse_filter = 2
 texture = ExtResource("6_cmjwg")
@@ -245,6 +259,29 @@ offset_right = 283.0
 offset_bottom = 57.0
 theme_override_colors/font_outline_color = Color(0, 0.8862745, 0, 1)
 text = "Finish!"
+
+[node name="CaughtSound" type="AudioStreamPlayer" parent="." unique_id=399154132]
+process_mode = 3
+stream = ExtResource("17_g5by1")
+volume_db = 8.0
+pitch_scale = 1.1
+bus = &"Effects"
+
+[node name="JoinSound" type="AudioStreamPlayer" parent="." unique_id=336234584]
+process_mode = 3
+stream = ExtResource("18_3e0lg")
+volume_db = -2.0
+bus = &"Effects"
+
+[node name="WinSound" type="AudioStreamPlayer" parent="." unique_id=395405482]
+process_mode = 3
+stream = ExtResource("19_87ff4")
+bus = &"Effects"
+
+[node name="LoseSound" type="AudioStreamPlayer" parent="." unique_id=1899200770]
+process_mode = 3
+stream = ExtResource("20_87ff4")
+bus = &"Effects"
 
 [connection signal="action_end" from="PlayerInput" to="." method="_on_player_input_action_end"]
 [connection signal="action_start" from="PlayerInput" to="." method="_on_player_input_action_start"]

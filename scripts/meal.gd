@@ -7,6 +7,7 @@ extends Node2D
 @export var plate_2_flavor: Array[Food.Flavor] = [Food.Flavor.SWEET, Food.Flavor.SALTY, Food.Flavor.SOUR]
 @export var plate_3_flavor: Array[Food.Flavor] = [Food.Flavor.SALTY, Food.Flavor.SOUR, Food.Flavor.SWEET]
 @export var has_night = false
+@export var show_prompts: bool = false
 
 var spoon_bite_food: Food
 var spoon_diner: Diner
@@ -50,6 +51,37 @@ func _ready() -> void:
 	
 	check_meal_end()
 	
+func _is_any_diner_tempted() -> bool:
+	for diner: Diner in $Diners.get_children():
+		if diner.cur_state == Diner.State.TEMPTED: return true
+	
+	return false
+
+func _update_prompt() -> void:
+	if ((not show_prompts) or meal_over or $PlayerInput.locked or cur_num_diner_joined > 0):
+		$Prompt.visible = false
+		return
+	
+	$Prompt.visible = true
+	if ($Suspicion.cur_suspicion_val > 60 and $Plate.target == 0):
+		$Prompt.text = "Hold right mouse on a food for a polite bite to ease the parent's hand"
+		return
+		
+	if ($Suspicion.cur_suspicion_val > 60):
+		$Prompt.text = "Parent is looking! Let go or risk it"
+		return
+	
+	if (not _is_any_diner_tempted()):
+		$Prompt.text = "Hold right mouse on a diner to fill the ring to recruit"
+		return
+	
+	if ($Plate.target == 1 and $Plate/Tongue.flavor_queue.size() == 2):
+		$Prompt.text = "Let go to show your tongue to diners"
+		return
+		
+	$Prompt.text = "Remember two foods of a diner, then hold left mouse and lick them"
+	return
+
 func end_meal(won: bool) -> void:
 	if meal_over:
 		return
@@ -58,8 +90,10 @@ func end_meal(won: bool) -> void:
 		$PlayerInput.set_locked()
 		$FinishButton.visible = false
 		if won:
+			$WinSound.play(0.2)
 			emit_signal("meal_won")
 		else:
+			$LoseSound.play()
 			emit_signal("meal_lost")
 			
 		print("GAME RESULT: " + str(won))
@@ -84,12 +118,14 @@ func _lower_plate() -> void:
 		else:
 #			for the 1st match, joined, break loop.
 			diner.set_state(Diner.State.JOINED)
+			$JoinSound.play(0.2)
 			$Plate/Tongue.empty_flavor_queue()
 			break
 			
 	check_meal_end()
 
 func _action_locked() -> void:
+	$CaughtSound.play(0.3)
 	
 	if if_tries_limited:
 		if tries > 0: tries -= 1
@@ -267,6 +303,7 @@ func _on_finish_button_pressed() -> void:
 	end_meal(true)
 
 func _process(delta: float) -> void:
+	_update_prompt()
 #	Check when swaping plates
 	if ((not swapping_plate) and ($Plate.lift == 0 
 		and $Plate.target == 0)

@@ -11,9 +11,14 @@ config_version=5
 [application]
 
 config/name="Plate-licker"
+config/version="0.9"
 run/main_scene="res://scenes/opening/opening.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[audio]
+
+buses/default_bus_layout="uid://nby7r8sujwi"
 
 [clean_copy_examples]
 

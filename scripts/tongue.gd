@@ -65,5 +65,8 @@ func _process(delta: float) -> void:
 		
 		if food_was_touched :
 			food.add_wear(cur_distance/(numbers.lick_speed * numbers.lick_time))
+			if ((cur_distance > 0) and (!$LickSound.playing)):
+				$LickSound.pitch_scale = randf_range(0.9, 1.1)
+				$LickSound.play()
 		
 	previous_position = position
