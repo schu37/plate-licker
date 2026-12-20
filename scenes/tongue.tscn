@@ -2,20 +2,14 @@
 
 [ext_resource type="Script" uid="uid://cfe4qtwsji1u3" path="res://scripts/tongue.gd" id="1_mvn7x"]
 [ext_resource type="Resource" uid="uid://c25vm1mybxnc0" path="res://data/numbers.tres" id="2_2m83u"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s1dps"]
-bg_color = Color(1, 0.078431375, 0.5764706, 1)
-corner_radius_top_left = 100
-corner_radius_top_right = 100
+[ext_resource type="Texture2D" uid="uid://b7ynf7m1mti40" path="res://art/food_cc4/tongue.png" id="3_kcni0"]
 
 [node name="Tongue" type="Node2D" unique_id=749637942]
 script = ExtResource("1_mvn7x")
 numbers = ExtResource("2_2m83u")
 
-[node name="Panel" type="Panel" parent="." unique_id=1289452504]
-offset_left = -100.0
-offset_top = -40.0
-offset_right = 100.0
-offset_bottom = 260.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_s1dps")
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=609815660]
+position = Vector2(0, 51)
+rotation = 3.1415927
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("3_kcni0")

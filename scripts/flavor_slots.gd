@@ -1,12 +1,14 @@
 extends Node2D
 
 func update_labels(flavor_queue: Array[Food.Flavor]) -> void :
+	
+#	use FOOD_IMG_DICT
 	if flavor_queue.size() >= 1:
-		$OldPanel/OldLabel.text = Food.Flavor.keys()[flavor_queue[0]]
+		$OldPanel/OldLabel.texture = Food.FOOD_IMG_DICT[flavor_queue[0]]
 	else:
-		$OldPanel/OldLabel.text = "-"
+		$OldPanel/OldLabel.texture = null
 		
 	if flavor_queue.size() >= 2:
-		$NewPanel/NewLabel.text = Food.Flavor.keys()[flavor_queue[1]]
+		$NewPanel/NewLabel.texture = Food.FOOD_IMG_DICT[flavor_queue[1]]
 	else:
-		$NewPanel/NewLabel.text = "-"
+		$NewPanel/NewLabel.texture = null

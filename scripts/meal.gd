@@ -196,6 +196,8 @@ func _on_plate_away() -> void:
 			is_night = true
 			set_suspicion_speed()
 			$NightLayer.visible = true
+			$Sky/Sun.visible = false
+			$Sky/Moon.visible = true
 		
 	$Plate.fill(plates_flavors_arr[plates_flavors_arr_index])
 	plates_flavors_arr_index += 1

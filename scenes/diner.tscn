@@ -3,58 +3,57 @@
 [ext_resource type="Script" uid="uid://d32aerwa1geyn" path="res://scripts/diner.gd" id="1_qnxsb"]
 [ext_resource type="Script" uid="uid://cp8tcjxg6o0ks" path="res://scripts/ring.gd" id="1_rowbu"]
 [ext_resource type="Resource" uid="uid://c25vm1mybxnc0" path="res://data/numbers.tres" id="2_bh3g3"]
+[ext_resource type="Texture2D" uid="uid://dk40prjhem0d4" path="res://art/food_cc4/diner_1.png" id="3_w4p14"]
+[ext_resource type="Texture2D" uid="uid://dv2fjexkx4ypp" path="res://art/food_cc4/spoon.png" id="5_lma4x"]
 
 [node name="Diner" type="Node2D" unique_id=733509592]
 script = ExtResource("1_qnxsb")
 numbers = ExtResource("2_bh3g3")
 
-[node name="Body" type="ColorRect" parent="." unique_id=785549010]
-offset_left = -120.0
-offset_top = 70.0
-offset_right = 120.0
-offset_bottom = 370.0
-mouse_filter = 2
-color = Color(0.5803922, 0.41568628, 0.68235296, 1)
-
-[node name="Head" type="ColorRect" parent="." unique_id=2123060017]
-offset_left = -90.0
-offset_top = -90.0
-offset_right = 90.0
-offset_bottom = 90.0
-mouse_filter = 2
-color = Color(0.68235296, 0.39607844, 0.45490196, 1)
+[node name="Picture" type="Sprite2D" parent="." unique_id=934696940]
+position = Vector2(0, 48)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("3_w4p14")
 
 [node name="Craving" type="ColorRect" parent="." unique_id=529955674]
 offset_left = -70.0
-offset_top = -165.0
+offset_top = -210.0
 offset_right = 70.0
-offset_bottom = -100.0
+offset_bottom = -145.0
 mouse_filter = 2
 color = Color(0.24705882, 0.53333336, 0.654902, 1)
 
-[node name="First" type="Label" parent="Craving" unique_id=145837149]
-layout_mode = 0
-offset_right = 70.0
-offset_bottom = 65.0
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Second" type="Label" parent="Craving" unique_id=202260055]
-layout_mode = 0
-offset_left = 70.0
-offset_right = 140.0
-offset_bottom = 65.0
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="RaisedSpoon" type="ColorRect" parent="." unique_id=85876096]
-visible = false
-offset_left = 100.0
-offset_top = -150.0
-offset_right = 130.0
-offset_bottom = 50.0
+[node name="First" type="TextureRect" parent="Craving" unique_id=521876845]
+texture_filter = 4
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -70.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
-color = Color(0.6973137, 0.58910984, 0.37339917, 1)
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Second" type="TextureRect" parent="Craving" unique_id=444492163]
+texture_filter = 4
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 70.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RaisedSpoon" type="Sprite2D" parent="." unique_id=2094324950]
+visible = false
+position = Vector2(115, -50)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("5_lma4x")
 
 [node name="Ring" type="Node2D" parent="." unique_id=1900077610]
 script = ExtResource("1_rowbu")

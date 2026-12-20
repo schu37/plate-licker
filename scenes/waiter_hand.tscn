@@ -1,12 +1,19 @@
 [gd_scene format=3 uid="uid://dymp0mjk7vthd"]
 
 [ext_resource type="Script" uid="uid://ebnw5hvrjtic" path="res://scripts/waiter_hand.gd" id="1_u2wj8"]
+[ext_resource type="Texture2D" uid="uid://dk1m7kpgjyr0d" path="res://art/food_cc4/hand_waiter.png" id="2_qhqci"]
 
 [node name="WaiterHand" type="Node2D" unique_id=2105892693]
 script = ExtResource("1_u2wj8")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=357627097]
-offset_top = -100.0
-offset_right = 700.0
-offset_bottom = 300.0
+[node name="Sleeve" type="ColorRect" parent="." unique_id=141401208]
+offset_left = 320.0
+offset_top = 85.0
+offset_right = 620.0
+offset_bottom = 197.0
 mouse_filter = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2046422378]
+position = Vector2(170, 100)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2_qhqci")

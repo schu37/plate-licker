@@ -12,6 +12,14 @@ Author: Andrea Calabró
 Source: [godotengine.org : press](https://godotengine.org/press/)  
 License: [CC BY 4.0 International](https://github.com/godotengine/godot/blob/master/LOGO_LICENSE.txt) 
 
+#### OpenMoji
+Author: OpenMoji project
+Source: [openmoji.org](https://openmoji.org/)  
+License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 
+Used for: Diners, food, hands, spoon and tongue
+Changes: None, only resized in the game
+Notice: All emojis designed by OpenMoji, which is a open-source emoji and icon project with license "CC BY-SA 4.0"
+
 ## Tools
 #### Godot
 ![Godot Engine Logo](/assets/godot_engine_logo/logo_vertical_color_dark.png)  

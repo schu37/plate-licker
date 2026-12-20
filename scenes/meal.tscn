@@ -4,12 +4,50 @@
 [ext_resource type="PackedScene" uid="uid://cavalnetvja8m" path="res://scenes/plate.tscn" id="1_xi6ay"]
 [ext_resource type="Script" uid="uid://cxgt8sdmv08y3" path="res://scripts/player_input.gd" id="2_h5j1x"]
 [ext_resource type="PackedScene" uid="uid://i44ee84are85" path="res://scenes/diner.tscn" id="2_j5mg8"]
+[ext_resource type="Texture2D" uid="uid://dqw5hqhvuagbc" path="res://art/diy/Chalkboard.png" id="2_p40a5"]
 [ext_resource type="Script" uid="uid://bocapah6bgwes" path="res://scripts/flavor_slots.gd" id="3_1y72y"]
 [ext_resource type="PackedScene" uid="uid://bwwxcfkmchkxp" path="res://scenes/parent_hand.tscn" id="3_32smd"]
+[ext_resource type="Texture2D" uid="uid://dk40prjhem0d4" path="res://art/food_cc4/diner_1.png" id="3_jo331"]
+[ext_resource type="Texture2D" uid="uid://c6cpibfgi4imv" path="res://art/food_cc4/diner_2.png" id="4_cmjwg"]
 [ext_resource type="PackedScene" uid="uid://deaex6stwkemf" path="res://scenes/player_spoon.tscn" id="4_fx0ee"]
+[ext_resource type="Texture2D" uid="uid://cax3scceosak1" path="res://art/food_cc4/diner_3.png" id="4_xf11y"]
 [ext_resource type="PackedScene" uid="uid://dymp0mjk7vthd" path="res://scenes/waiter_hand.tscn" id="5_105he"]
 [ext_resource type="Script" uid="uid://d1ia2f8y2naj2" path="res://scripts/suspicion.gd" id="5_n3j7g"]
+[ext_resource type="Texture2D" uid="uid://bx1ufr5gwprnr" path="res://art/diy/Table.png" id="6_cmjwg"]
+[ext_resource type="Texture2D" uid="uid://ql10g10plj2d" path="res://art/food_cc4/hand_left.png" id="6_ynejh"]
 [ext_resource type="Resource" uid="uid://c25vm1mybxnc0" path="res://data/numbers.tres" id="7_114m0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xf11y"]
+draw_center = false
+border_width_left = 14
+border_width_top = 14
+border_width_right = 14
+border_width_bottom = 14
+border_color = Color(0.5882353, 0.43529412, 0.21176471, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cmjwg"]
+bg_color = Color(1, 0.7529412, 0.38431373, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p40a5"]
+bg_color = Color(0.7607843, 0.77254903, 0.7764706, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
 
 [node name="Meal" type="Node2D" unique_id=444589638]
 script = ExtResource("1_1y72y")
@@ -18,7 +56,7 @@ script = ExtResource("1_1y72y")
 offset_right = 1280.0
 offset_bottom = 720.0
 mouse_filter = 2
-color = Color(0.22745098, 0.22745098, 0.22745098, 1)
+color = Color(0.85490197, 1, 0.79607844, 1)
 
 [node name="Sky" type="ColorRect" parent="." unique_id=2021870810]
 offset_left = 460.0
@@ -26,37 +64,68 @@ offset_top = 10.0
 offset_right = 1100.0
 offset_bottom = 410.0
 mouse_filter = 2
-color = Color(0.319732, 0.46225482, 0.8788885, 1)
+color = Color(0.4509804, 0.9843137, 0.99215686, 1)
 
-[node name="Chalkboard" type="ColorRect" parent="." unique_id=1563120513]
+[node name="Frame" type="Panel" parent="Sky" unique_id=218223274]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xf11y")
+
+[node name="Sun" type="Panel" parent="Sky" unique_id=2033458113]
+layout_mode = 0
+offset_left = 370.0
+offset_top = 30.0
+offset_right = 450.0
+offset_bottom = 110.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_cmjwg")
+
+[node name="Moon" type="Panel" parent="Sky" unique_id=1907251925]
+visible = false
+layout_mode = 0
+offset_left = 370.0
+offset_top = 30.0
+offset_right = 450.0
+offset_bottom = 110.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_p40a5")
+
+[node name="Chalkboard" type="TextureRect" parent="." unique_id=1540313905]
 offset_left = 10.0
 offset_top = 10.0
 offset_right = 310.0
 offset_bottom = 230.0
 mouse_filter = 2
-color = Color(0.4988581, 0.47019482, 0.61574847, 1)
+texture = ExtResource("2_p40a5")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="SpoonNumber" type="Label" parent="Chalkboard" unique_id=1456672873]
 layout_mode = 0
-offset_left = 10.0
+offset_left = 20.0
 offset_top = 30.0
-offset_right = 169.0
+offset_right = 179.0
 offset_bottom = 53.0
 text = "Spoon Number: 0 / 2"
 
 [node name="PlateNumber" type="Label" parent="Chalkboard" unique_id=1262305210]
 layout_mode = 0
-offset_left = 10.0
+offset_left = 20.0
 offset_top = 90.0
-offset_right = 109.0
+offset_right = 119.0
 offset_bottom = 113.0
 text = "Plates Left: 2"
 
 [node name="TriesNumber" type="Label" parent="Chalkboard" unique_id=1663158791]
 layout_mode = 0
-offset_left = 10.0
+offset_left = 20.0
 offset_top = 150.0
-offset_right = 50.0
+offset_right = 76.0
 offset_bottom = 173.0
 text = "Tries: 3"
 
@@ -65,21 +134,26 @@ text = "Tries: 3"
 [node name="Diner1" parent="Diners" unique_id=733509592 instance=ExtResource("2_j5mg8")]
 position = Vector2(480, 230)
 craving_flavor_arr = Array[int]([0, 1])
+diner_texture = ExtResource("3_jo331")
 
 [node name="Diner2" parent="Diners" unique_id=2112341844 instance=ExtResource("2_j5mg8")]
 position = Vector2(740, 230)
 craving_flavor_arr = Array[int]([1, 2])
+diner_texture = ExtResource("4_cmjwg")
 
 [node name="Diner3" parent="Diners" unique_id=594481286 instance=ExtResource("2_j5mg8")]
 position = Vector2(1000, 230)
 craving_flavor_arr = Array[int]([0, 2])
+diner_texture = ExtResource("4_xf11y")
 
-[node name="Table" type="ColorRect" parent="." unique_id=917176473]
+[node name="Table" type="TextureRect" parent="." unique_id=567931243]
 offset_top = 420.0
 offset_right = 1280.0
 offset_bottom = 720.0
 mouse_filter = 2
-color = Color(0.4392157, 0.5019608, 0.5647059, 1)
+texture = ExtResource("6_cmjwg")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="NightLayer" type="ColorRect" parent="." unique_id=386739880]
 visible = false
@@ -105,13 +179,11 @@ position = Vector2(40, 330)
 [node name="WaiterHand" parent="." unique_id=2105892693 instance=ExtResource("5_105he")]
 position = Vector2(1300, 560)
 
-[node name="LeftHand" type="ColorRect" parent="." unique_id=1894835985]
-offset_left = 130.0
-offset_top = 620.0
-offset_right = 530.0
-offset_bottom = 1020.0
-mouse_filter = 2
-color = Color(0.22432056, 0.5613117, 0.4832812, 1)
+[node name="LeftHand" type="Sprite2D" parent="." unique_id=1261320902]
+position = Vector2(330, 690)
+rotation = 0.34906584
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("6_ynejh")
 
 [node name="PlayerSpoon" parent="." unique_id=1993367166 instance=ExtResource("4_fx0ee")]
 position = Vector2(960, 440)
@@ -119,41 +191,45 @@ position = Vector2(960, 440)
 [node name="FlavorSlots" type="Node2D" parent="." unique_id=409551541]
 script = ExtResource("3_1y72y")
 
-[node name="OldPanel" type="Panel" parent="FlavorSlots" unique_id=427233213]
+[node name="OldPanel" type="Panel" parent="FlavorSlots" unique_id=1136826022]
+texture_filter = 4
 offset_left = 575.0
 offset_top = 650.0
 offset_right = 635.0
 offset_bottom = 710.0
 mouse_filter = 2
 
-[node name="OldLabel" type="Label" parent="FlavorSlots/OldPanel" unique_id=2025009711]
+[node name="OldLabel" type="TextureRect" parent="FlavorSlots/OldPanel" unique_id=435507173]
+texture_filter = 4
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "-"
-horizontal_alignment = 1
-vertical_alignment = 1
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
 
-[node name="NewPanel" type="Panel" parent="FlavorSlots" unique_id=2074713816]
+[node name="NewPanel" type="Panel" parent="FlavorSlots" unique_id=39724875]
+texture_filter = 4
 offset_left = 645.0
 offset_top = 650.0
 offset_right = 705.0
 offset_bottom = 710.0
 mouse_filter = 2
 
-[node name="NewLabel" type="Label" parent="FlavorSlots/NewPanel" unique_id=703785794]
+[node name="NewLabel" type="TextureRect" parent="FlavorSlots/NewPanel" unique_id=1238891373]
+texture_filter = 4
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "-"
-horizontal_alignment = 1
-vertical_alignment = 1
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
 
 [node name="PlayerInput" type="Node" parent="." unique_id=1815476688]
 script = ExtResource("2_h5j1x")
@@ -163,10 +239,11 @@ script = ExtResource("5_n3j7g")
 numbers = ExtResource("7_114m0")
 
 [node name="FinishButton" type="Button" parent="." unique_id=1560394212]
-offset_left = 200.0
-offset_top = 150.0
-offset_right = 259.0
-offset_bottom = 181.0
+offset_left = 224.0
+offset_top = 26.0
+offset_right = 283.0
+offset_bottom = 57.0
+theme_override_colors/font_outline_color = Color(0, 0.8862745, 0, 1)
 text = "Finish!"
 
 [connection signal="action_end" from="PlayerInput" to="." method="_on_player_input_action_end"]

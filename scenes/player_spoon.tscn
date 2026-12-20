@@ -2,25 +2,23 @@
 
 [ext_resource type="Script" uid="uid://nlw4o473ahpj" path="res://scripts/player_spoon.gd" id="1_4trun"]
 [ext_resource type="Resource" uid="uid://c25vm1mybxnc0" path="res://data/numbers.tres" id="2_brom0"]
+[ext_resource type="Texture2D" uid="uid://dv2fjexkx4ypp" path="res://art/food_cc4/spoon.png" id="3_8hi2r"]
+[ext_resource type="Texture2D" uid="uid://c6qhm85fgwos" path="res://art/food_cc4/hand_spoon.png" id="4_lnwda"]
 
 [node name="PlayerSpoon" type="Node2D" unique_id=1993367166]
 script = ExtResource("1_4trun")
 numbers = ExtResource("2_brom0")
 
-[node name="Spoon" type="ColorRect" parent="." unique_id=238815963]
-offset_left = -15.0
-offset_right = 15.0
-offset_bottom = 200.0
-mouse_filter = 2
-color = Color(0.76080865, 0.663367, 0.9248517, 1)
+[node name="Spoon" type="Sprite2D" parent="." unique_id=1748039105]
+position = Vector2(0, 85)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("3_8hi2r")
 
-[node name="Hand" type="ColorRect" parent="." unique_id=791603357]
-offset_left = -60.0
-offset_top = 150.0
-offset_right = 340.0
-offset_bottom = 650.0
-mouse_filter = 2
-color = Color(1, 0.39607844, 1, 1)
+[node name="Hand" type="Sprite2D" parent="." unique_id=1212568131]
+position = Vector2(31.999998, 180.00002)
+rotation = -1.5707964
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("4_lnwda")
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=664609485]
 visible = false
@@ -29,3 +27,11 @@ offset_top = -47.0
 offset_right = 60.0
 offset_bottom = -20.0
 mouse_filter = 2
+
+[node name="Sleeve" type="ColorRect" parent="." unique_id=12120293]
+offset_left = 85.0
+offset_top = 125.0
+offset_right = 885.0
+offset_bottom = 240.0
+mouse_filter = 2
+color = Color(0.627451, 0.32156864, 0.1764706, 1)

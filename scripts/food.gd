@@ -9,6 +9,11 @@ const FOOD_COLOR_DICT = {Food.Flavor.SWEET: Color("#FF6B9E"),
 						Food.Flavor.SOUR: Color("#B8E986"),
 						Food.Flavor.SPICY: Color("#E63946")}
 
+const FOOD_IMG_DICT = {Food.Flavor.SWEET: preload("res://art/food_cc4/food_waffle.png"),
+						Food.Flavor.SALTY: preload("res://art/food_cc4/food_drumstick.png"),
+						Food.Flavor.SOUR: preload("res://art/food_cc4/food_lemon.png"),
+						Food.Flavor.SPICY: preload("res://art/food_cc4/food_pepper.png")}
+
 @export var licked_flavor : Flavor
 var worn_now = 0.0
 var food_start_scale = Vector2(1, 1)
@@ -17,8 +22,8 @@ var food_end_scale = Vector2(0.3, 0.3)
 signal food_licked(flavor)
 
 func _ready() -> void:
-	modulate = FOOD_COLOR_DICT[licked_flavor]
 	$FoodFlavorLabel.text = Food.Flavor.keys()[licked_flavor]
+	$Sprite2D.texture = FOOD_IMG_DICT[licked_flavor]
 
 func add_wear(worn_received) -> void:
 	worn_now += worn_received

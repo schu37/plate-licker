@@ -4,11 +4,14 @@ extends Node2D
 
 @export var craving_flavor_arr: Array[Food.Flavor] = []
 @export var numbers: GameNumbers
+@export var diner_texture: Texture2D
+
 enum State {EATING, NOTICING, TEMPTED, JOINED, BLAMED}
 
 var cur_state: State
 #var next_state: State
-var normai_diner_head_color = Color("#ae6574")
+var normal_diner_color = Color.WHITE
+var changed_diner_color = Color("#FFB0A6")
 var plate_up = false
 var ring_value = 0.0
 var pointed_at = false
@@ -28,7 +31,7 @@ func update_craving() -> void:
 func set_state(state: State) -> void:
 	self.visible = true
 	$RaisedSpoon.visible = false
-	$Head.color = normai_diner_head_color
+	$Picture.modulate = normal_diner_color
 	$Ring.show_ring(0, Color("FFFFFF"))
 	cur_state = state
 	update_craving()
@@ -38,7 +41,7 @@ func set_state(state: State) -> void:
 			$Ring.show_ring (ring_value, Color("FFFFFF"))
 		State.TEMPTED:
 			$Ring.show_ring(ring_value, Color("#FFD700"))
-			$Head.color = Color("#FE0700")
+			$Picture.modulate = changed_diner_color
 		State.JOINED:
 			$RaisedSpoon.visible = true
 		State.BLAMED:
@@ -46,16 +49,19 @@ func set_state(state: State) -> void:
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	$Picture.texture = diner_texture
 	set_state(State.EATING)
+	
+	#use FOOD_IMG_DICT
 	if craving_flavor_arr.size() >= 1:
-		$Craving/First.text = Food.Flavor.keys()[craving_flavor_arr[0]]
+		$Craving/First.texture = Food.FOOD_IMG_DICT[craving_flavor_arr[0]]
 	else:
-		$Craving/First.text = "-"
+		$Craving/First.texture = null
 		
 	if craving_flavor_arr.size() >= 2:
-		$Craving/Second.text = Food.Flavor.keys()[craving_flavor_arr[1]]
+		$Craving/Second.texture = Food.FOOD_IMG_DICT[craving_flavor_arr[1]]
 	else:
-		$Craving/Second.text = "-"
+		$Craving/Second.texture = null
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

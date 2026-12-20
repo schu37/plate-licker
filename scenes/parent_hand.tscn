@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://bwwxcfkmchkxp"]
 
 [ext_resource type="Script" uid="uid://dfnk68kg30ji3" path="res://scripts/parent_hand.gd" id="1_6ekay"]
+[ext_resource type="Texture2D" uid="uid://ddyud45wb5ujm" path="res://art/food_cc4/hand_parent.png" id="2_cff4j"]
 
 [node name="ParentHand" type="Node2D" unique_id=581895116]
 script = ExtResource("1_6ekay")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=2119183862]
-modulate = Color(1, 0.85882354, 0.02745098, 1)
-offset_left = -800.0
-offset_bottom = 450.0
-mouse_filter = 2
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1920277858]
+position = Vector2(-177, 215)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_cff4j")
